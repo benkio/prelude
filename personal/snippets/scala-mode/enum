@@ -1,6 +1,7 @@
 # -*- mode: snippet -*-
 # name: Scala enum
 # key: enum
+# expand-env: ((yas-indent-line 'fixed))
 # --
 enum $1:
   case $2 extends $1
