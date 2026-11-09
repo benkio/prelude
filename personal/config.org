@@ -1249,7 +1249,7 @@ Functions based on `maestral` (`dropbox` alternative)
         (let* ((remote-path (concat (file-name-as-directory my/mega-remote-sync-dir) relative-path))
                (get-command (format "mega-export %s" (shell-quote-argument remote-path)))
                (create-command (format "mega-export -a -f %s" (shell-quote-argument remote-path)))
-             (existing-output (my/mega--run-command get-command "is not exported\\. Use -a to export it"))
+             (existing-output (my/mega--run-command get-command "Use -a to export it"))
                (existing-link (my/mega--first-link-from-output existing-output)))
           (if existing-link
               (progn
