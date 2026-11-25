@@ -616,7 +616,14 @@ For some reason the cursor doesn’t show in org-calendar. With this code it sho
 Fast search, grep alternative
 
 #+begin_src emacs-lisp
-  (use-package rg)
+  (use-package rg
+    :init
+    ;; `rg-executable' is computed once, when rg.el loads. If that happens
+    ;; before `exec-path' is fixed it stays nil, so resolve it again.
+    (add-hook 'after-init-hook
+              (lambda ()
+                (when (and (boundp 'rg-executable) (not rg-executable))
+                  (setq rg-executable (executable-find "rg"))))))
 #+end_src
 
 *** Google This
