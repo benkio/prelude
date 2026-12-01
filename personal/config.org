@@ -207,6 +207,10 @@ In particular it enables ~dired-x~ and ~dired-omit-mode~
     :ensure t
     :bind (:map dired-mode-map
                 (")" . dired-git-info-mode)));; hide .dot files by default
+
+  (use-package fd-dired
+    :ensure t)
+
 #+end_src
 
 ** Visual
